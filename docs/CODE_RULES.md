@@ -25,18 +25,18 @@ These rules are permanent and apply to every change.
 
 ## UI/UX and frontend
 - Prioritise visual quality, usability, smooth interaction and responsiveness (phone first).
-- Use 3D only where it clearly adds delight; prefer CSS, SVG and GSAP for everything else.
+- Use 3D where it can be touched and reacts; prefer CSS, SVG and GSAP for everything else.
 - No generic template-like UI. Keep spacing, typography, colours and design language consistent.
 - Animations must be intentional and smooth.
 - Always consider loading states, performance and `prefers-reduced-motion`.
 
 ## 3D specifics
 - Add 3D as a drei `<View>` on the shared stage; never create a second `<Canvas>`.
-- Lazy-load heavy 3D code. Use `useFrame` for per-frame work and never `setState` inside it; mutate refs instead.
+- Lazy-load heavy 3D code and pause physics off screen. Use `useFrame` for per-frame work and never `setState` inside it; mutate refs instead.
 - Reuse geometries and materials, and keep scenes small enough for a 60 fps phone.
 
 ## Testing
-- Keep tests minimal. Test only critical flows: first paint, mochi poke, badge drag, dial, pinned scroll and mobile layout.
+- Keep tests minimal. Test only critical flows: first paint, guide poke and flight, toy throw, badge drag, mood picker, Shinchan button, picks, dial, note swipe, secrets, and mobile layout.
 - Verify in a real browser and with `npm run build`. Never write tests just to raise coverage.
 
 ## Workflow
@@ -44,3 +44,7 @@ These rules are permanent and apply to every change.
 - No unnecessary refactors.
 - Commit only when explicitly asked. Commit messages describe the change and nothing else.
 - Keep output and explanations short.
+
+## Guide and content
+- Make the guide talk through `say()` / `useIntro()` in `src/store.ts`, never by adding a second speech system.
+- Character clips go in `public/media/` as MP4 + WebP poster (re-encoded small), and their emotion must match the moment.

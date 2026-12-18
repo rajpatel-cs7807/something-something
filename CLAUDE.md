@@ -1,6 +1,6 @@
 # something something
 
-A premium, animated one-page website made by Sisis for Someone. 3D (React Three Fiber) is used as an accent, not a game.
+A premium, animated one-page website made by Sisis for Someone, led by a mochi version of Sisis as an on-screen guide. 3D (React Three Fiber) is used for touchable moments; it is not a game.
 
 ## Read first
 - Product and content rules: [docs/PRD.md](docs/PRD.md)
@@ -25,4 +25,4 @@ A premium, animated one-page website made by Sisis for Someone. 3D (React Three 
 - Use few tokens: no change summaries unless asked, no progress reports, no printing whole files.
 - Ask only when genuinely blocked.
 - Use the installed skills that fit the task: `frontend-design` (visual direction), `3d-web-experience` (R3F views), `gsap-react` / `gsap-scrolltrigger` (animation), `web-design-guidelines` (a11y review), `verification-before-completion` (before claiming done).
-- Verify in a real browser at phone and desktop widths (poke, badge drag, dial, pinned scroll), plus `npm run build`.
+- Verify in a real browser at phone and desktop widths (guide poke and flight, toy box, badge drag, bears, Shinchan button, picks, dial, notes, secrets), plus `npm run build`.

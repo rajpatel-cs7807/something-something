@@ -1,37 +1,46 @@
 # PRD: something something
 
 ## Vision
-A premium, playful one-page website that **Sisis** made for **Someone**. It is cute without being childish, polished, lightly flirty, and easy to get through in a few minutes. 3D is an accent, not the foundation, and the site is not a game.
-
-**Target feelings:** special, appreciated, amused, and impressed ("how did you make this?").
+An animated, 3D-accented one-page website that **Sisis** made for **Someone**. It should feel like Sisis is showing her around in person: she gets welcomed, gets shown around, pokes things, the characters react, and she laughs and feels appreciated. It is cute without being childish, polished, playful and lightly flirty. It is not a game.
 
 ## Audience
 - One reader: Someone (19). She is Sisis's best friend, the DC (Deputy Convener) of Sisis's Instagram, and smarter than Sisis.
 - She will probably open it on her phone, so it must also be polished on a laptop.
 
-## Experience
-Five sections, each with its own composition and one interaction at most:
+## The guide
+Sisis appears as a glossy 3D mochi with a leaf sprout. It starts large in the hero, shrinks into the bottom-right corner as she scrolls, and grows back in the ending.
+- It speaks in short bubbles: a welcome, one intro per section, and reactions to what she does.
+- It has seven expressions: happy, joy, smug, shock, shy, sleepy and dizzy.
+- **Tour / Free roam** switch (in the nav and in House rules). In free roam, section intros are skipped and only reactions play.
+- Every bubble can be closed. Intros never interrupt a reaction.
 
+## Sections
 | Section | What happens |
 |---|---|
-| **Hero** | Huge "something something" type rises in letter by letter. A glossy 3D mochi sits between the words; its face follows the pointer. Poking it squishes it, makes it blush and brings up a short speech bubble (lines cycle). |
-| **Official DC** | A 3D lanyard ID badge (name, role, "Smarter than Sisis: Confirmed") hangs on a physics rope. She can drag and fling it. |
-| **Who's smarter?** | A dial between Sisis and Someone. Dragging the needle toward Sisis always springs it back to Someone, with escalating verdicts. Works with the keyboard too. |
-| **The short version** | Pinned while scrolling: one big compliment at a time, with the backdrop colour shifting for each. Shown as a static list with reduced motion. |
-| **Closing** | The mochi again, one teasing line, a short note, "— Sisis", and a button back to the top. |
+| **Hello** | A short curtain, then huge "something something" type with the guide between the words. Poke it. |
+| **House rules** | Four big rules ("Someone is always right", "If Someone is wrong, see rule 2"), and the choice between being shown around and exploring freely. |
+| **Toy box** | "SOMEONE" as 3D jelly letter blocks plus a few balls in a physics tray: drag and throw them, tap to make one hop, or shake the box. |
+| **Official DC** | A 3D lanyard ID badge on a physics rope that she can drag and fling. |
+| **Bubu & Dudu** | A tilting TV. She picks a mood (hug, happy, cute, annoyed, hungry, grumpy, sleepy) and the bears act it out, with a matching line. |
+| **Shinchan's corner** | A "Do not press" button. Each press escalates Shinchan; on the third press the button runs away until it can be caught. |
+| **Pick one** | Five quick this-or-that pairs with a reaction to each, ending in a diagnosis. Next to it is the "Who's smarter?" dial, which always springs back to Someone. |
+| **Just true** | A stack of short appreciation notes she can swipe away. |
+| **Bye** | The guide returns full size, says goodbye when poked, and shows how many secrets she found. "Start over". |
+
+**Secrets (5):** poke the guide seven times, type "someone", hold the hero title, catch Shinchan's button, find Dudu peeking in "Just true". The nav counts them and gives hints.
 
 ## Content rules
-- Refer to her only as **Someone** and to the author only as **Sisis**.
+- Refer to her only as **Someone** and to the author only as **Sisis**. No other names.
 - Lines are short: teasing, compliments and harmless flirting. No letters, confessions or emotional paragraphs.
-- Never invent memories, hobbies, photos or facts.
+- Never invent memories, hobbies, conversations or facts about her.
 - All copy lives in `src/content.ts`.
-- Bubu (white female bear), Dudu (brown male bear) and Shinchan (male) are used only if Sisis provides suitable licensed assets, and only where the moment fits. None are used yet.
+- Bubu is the white female bear, Dudu the brown male bear, and Shinchan is male. Every clip is matched to the emotion of its moment.
 
 ## Requirements
-- Responsive from 360px phones to large desktops.
-- Respects `prefers-reduced-motion` (no entrance animation or pinning; the dial still works).
-- Keyboard focus is visible, and the dial can be operated by keyboard.
-- The page text appears immediately; three.js and physics load lazily afterwards. If WebGL fails, the page still works without the 3D pieces.
+- Responsive from 360px phones to large desktops, and touch-friendly.
+- Respects `prefers-reduced-motion`: no curtain or entrance animations, still posters instead of clips, and the guide jumps instead of flying. Everything stays usable.
+- Keyboard focus is visible; the dial, guide and all controls work with the keyboard.
+- Text paints first; three.js, physics and clips load lazily. If WebGL fails, the page still works without the 3D pieces.
 
 ## Exclusions
 - Games, characters to control, open worlds.

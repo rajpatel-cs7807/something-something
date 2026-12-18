@@ -1,6 +1,6 @@
 # something something
 
-A small, animated one-page website.
+An animated, 3D-accented one-page website with a guided tour.
 
 ## Requirements
 - Node.js 20+
@@ -18,7 +18,7 @@ npm install
 | `npm run preview` | Serve the production build |
 | `npm run lint` | Lint with oxlint |
 
-Edit the words in `src/content.ts`.
+Edit the words in `src/content.ts`. Character clips live in `public/media/`; they are for private, non-commercial use only.
 
 ## Docs
 [PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Code rules](docs/CODE_RULES.md) · [Decisions](docs/DECISIONS.md)
