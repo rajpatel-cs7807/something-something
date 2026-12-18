@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import gsap from 'gsap'
 import { meter } from '../content'
+import { say } from '../store'
 
 const CX = 200
 const CY = 210
@@ -23,7 +24,9 @@ export function Meter() {
   const draw = () => needle.current?.setAttribute('transform', `rotate(${angle.current.v} ${CX} ${CY})`)
   const springBack = (tested: boolean) => {
     gsap.to(angle.current, { v: REST, duration: 1.4, ease: 'elastic.out(1.1, 0.35)', onUpdate: draw })
-    if (tested) setAttempts((n) => n + 1)
+    if (!tested) return
+    setAttempts(attempts + 1)
+    say(meter.verdicts[attempts % meter.verdicts.length], attempts % 2 ? 'smug' : 'joy')
   }
   const fromPointer = (e: React.PointerEvent<SVGSVGElement>) => {
     const box = e.currentTarget.getBoundingClientRect()
@@ -35,8 +38,8 @@ export function Meter() {
   }
 
   return (
-    <section className="meter">
-      <h2>{meter.heading}</h2>
+    <div className="meter">
+      <h3>{meter.heading}</h3>
       <p className="meter-sub">{meter.sub}</p>
       <svg
         className="dial"
@@ -47,7 +50,7 @@ export function Meter() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={98}
-        aria-valuetext="Someone"
+        aria-valuetext={meter.right}
         onPointerDown={(e) => {
           dragging.current = true
           e.currentTarget.setPointerCapture(e.pointerId)
@@ -66,9 +69,9 @@ export function Meter() {
       >
         <defs>
           <linearGradient id="track" x1="0" x2="1">
-            <stop offset="0" stopColor="#b9aedb" />
+            <stop offset="0" stopColor="#c8a6ff" />
             <stop offset="0.6" stopColor="#ffd66b" />
-            <stop offset="1" stopColor="#ff7eb6" />
+            <stop offset="1" stopColor="#ff8f7a" />
           </linearGradient>
         </defs>
         <path d={ARC} fill="none" stroke="url(#track)" strokeWidth="26" strokeLinecap="round" />
@@ -79,21 +82,21 @@ export function Meter() {
           return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeOpacity="0.35" strokeWidth="2" strokeLinecap="round" />
         })}
         <text x={polar(-90)[0]} y={CY + 30} textAnchor="middle" className="dial-label">
-          Sisis
+          {meter.left}
         </text>
         <text x={polar(90)[0]} y={CY + 30} textAnchor="middle" className="dial-label">
-          Someone
+          {meter.right}
         </text>
         <g ref={needle} transform={`rotate(${REST} ${CX} ${CY})`}>
-          <path d={`M ${CX - 7} ${CY} L ${CX} ${CY - R + 46} L ${CX + 7} ${CY} Z`} fill="#2b1a3d" />
-          <circle cx={CX} cy={CY} r="13" fill="#2b1a3d" />
-          <circle cx={CX} cy={CY} r="5" fill="#ff7eb6" />
+          <path d={`M ${CX - 7} ${CY} L ${CX} ${CY - R + 46} L ${CX + 7} ${CY} Z`} fill="#2a1d3a" />
+          <circle cx={CX} cy={CY} r="13" fill="#2a1d3a" />
+          <circle cx={CX} cy={CY} r="5" fill="#ffd66b" />
         </g>
       </svg>
       <p className="verdict" role="status" key={attempts}>
         {attempts ? meter.verdicts[(attempts - 1) % meter.verdicts.length] : ' '}
       </p>
-      {attempts > 1 && <p className="attempts">Attempts to prove otherwise: {attempts}</p>}
-    </section>
+      {attempts > 1 && <p className="attempts">{meter.attempts} {attempts}</p>}
+    </div>
   )
 }

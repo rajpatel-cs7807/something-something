@@ -27,13 +27,13 @@ function useCardTexture() {
       const g = c.getContext('2d')!
       const { width: w, height: h } = c
       const bg = g.createLinearGradient(0, 0, w, h)
-      bg.addColorStop(0, '#ffc9df')
-      bg.addColorStop(0.55, '#e6d6ff')
-      bg.addColorStop(1, '#c4f0df')
+      bg.addColorStop(0, '#ffe3a3')
+      bg.addColorStop(0.55, '#e3dcff')
+      bg.addColorStop(1, '#bfeedd')
       g.fillStyle = bg
       g.fillRect(0, 0, w, h)
       // Photo-less avatar: a soft disc with an initial.
-      g.fillStyle = '#ff7eb6'
+      g.fillStyle = '#8e9cff'
       g.beginPath()
       g.arc(w / 2, 330, 150, 0, Math.PI * 2)
       g.fill()
@@ -42,7 +42,7 @@ function useCardTexture() {
       g.textAlign = 'center'
       g.textBaseline = 'middle'
       g.fillText('S', w / 2, 340)
-      g.fillStyle = '#2b1a3d'
+      g.fillStyle = '#2a1d3a'
       g.font = '500 30px "Bricolage Grotesque Variable"'
       g.fillText(site.title, w / 2, 90)
       g.font = '600 104px "Fraunces Variable"'
@@ -170,19 +170,19 @@ function Lanyard() {
             {/* Clip */}
             <mesh position={[0, H / 2 + 0.12, 0]}>
               <boxGeometry args={[0.3, 0.22, 0.06]} />
-              <meshStandardMaterial color="#ffb3d4" metalness={0.9} roughness={0.3} />
+              <meshStandardMaterial color="#c9cfff" metalness={0.9} roughness={0.3} />
             </mesh>
           </group>
         </RigidBody>
       </group>
-      <Line ref={band} points={[[0, 0, 0], [0, 1, 0]]} color="#ff7eb6" lineWidth={7} />
+      <Line ref={band} points={[[0, 0, 0], [0, 1, 0]]} color="#8e9cff" lineWidth={7} />
     </>
   )
 }
 
-export function Badge() {
+export function Badge({ active }: { active: boolean }) {
   return (
-    <Physics gravity={[0, -40, 0]} timeStep={1 / 60} interpolate>
+    <Physics gravity={[0, -40, 0]} timeStep={1 / 60} interpolate paused={!active}>
       <Lanyard />
     </Physics>
   )
