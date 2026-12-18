@@ -1,0 +1,417 @@
+:root {
+  --ink: #2b1a3d;
+  --milk: #f6f0ff;
+  --bubble: #ff7eb6;
+  --butter: #ffd66b;
+  --mint: #8fe3c9;
+  --plum: #6b3d7a;
+  --display: 'Fraunces Variable', Georgia, serif;
+  --body: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--ink);
+  background: var(--milk);
+  font-family: var(--body);
+  font-size: clamp(16px, 0.35vw + 14.5px, 19px);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+/* Fine paper grain over everything; keeps the flat colours from feeling digital. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h2 {
+  font-family: var(--display);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--bubble);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The single WebGL canvas: fixed behind the content, drawing only inside each View's box. */
+.stage {
+  position: fixed !important;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+main > * {
+  position: relative;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3.5rem) 2rem;
+  overflow: hidden;
+  background:
+    radial-gradient(40% 50% at 78% 30%, #ffd4e6 0%, transparent 70%),
+    radial-gradient(45% 55% at 15% 75%, #d8f3ea 0%, transparent 70%),
+    var(--milk);
+}
+.hero-word {
+  display: block;
+  position: relative;
+  z-index: 2;
+  font-family: var(--display);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  font-weight: 700;
+  font-size: clamp(5.2rem, 15.5vw, 15rem);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.hero-word .ch {
+  display: inline-block;
+}
+.w1 {
+  justify-self: start;
+}
+.w2 {
+  justify-self: end;
+  color: var(--plum);
+  font-style: italic;
+  font-weight: 500;
+}
+.mochi-slot {
+  position: relative;
+  justify-self: center;
+  width: min(420px, 78vw);
+  height: clamp(240px, 44svh, 520px);
+}
+.mochi-view {
+  position: absolute;
+  inset: -12% -15% -18%;
+  touch-action: manipulation;
+}
+.bubble {
+  position: absolute;
+  z-index: 2;
+  left: 62%;
+  top: 4%;
+  max-width: 15rem;
+  padding: 0.7rem 1rem;
+  border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
+  background: var(--ink);
+  color: var(--milk);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transform-origin: bottom left;
+  transition: opacity 0.35s var(--ease), transform 0.5s var(--ease);
+  pointer-events: none;
+}
+.bubble.on {
+  opacity: 1;
+  transform: none;
+}
+.poke-hint {
+  position: absolute;
+  z-index: 2;
+  right: 72%;
+  bottom: 30%;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--plum);
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+.poke-hint::after {
+  content: '';
+  display: inline-block;
+  width: 2.2rem;
+  height: 1px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  background: currentColor;
+}
+.poke-hint.gone {
+  opacity: 0;
+}
+.hero-foot {
+  position: absolute;
+  inset: auto clamp(1rem, 4vw, 3.5rem) 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding-top: 1.5rem;
+  font-size: 0.95rem;
+}
+.scroll-cue {
+  width: 1px;
+  height: 3.2rem;
+  background: linear-gradient(var(--ink), transparent);
+  animation: cue 2.4s var(--ease) infinite;
+  transform-origin: top;
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+/* DC */
+.dc {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  min-height: 100svh;
+  padding: 5rem clamp(1rem, 6vw, 6rem);
+  background: linear-gradient(180deg, var(--milk), #ffe9f2 70%, #fff4d6);
+}
+.dc-copy {
+  max-width: 30rem;
+}
+.dc-sub {
+  margin-top: 0.6rem;
+  font-family: var(--display);
+  font-variation-settings: 'SOFT' 100;
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  color: var(--plum);
+}
+.dc-body {
+  margin-top: 1.6rem;
+  max-width: 26rem;
+}
+.dc-hint {
+  margin-top: 2.2rem;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+/* Desktop: the badge's view covers the whole section so it can swing anywhere. */
+.badge-view {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Meter */
+.meter {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 7rem 1.25rem 6rem;
+  background: #fff4d6;
+}
+.meter-sub {
+  margin-top: 0.8rem;
+  max-width: 28rem;
+  opacity: 0.75;
+}
+.dial {
+  z-index: 2;
+  user-select: none;
+  -webkit-user-select: none;
+  width: min(560px, 92vw);
+  margin-top: 2.5rem;
+  color: var(--ink);
+  cursor: grab;
+  touch-action: none;
+  overflow: visible;
+}
+.dial:focus:not(:focus-visible) {
+  outline: none;
+}
+.dial:active {
+  cursor: grabbing;
+}
+.dial-label {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  fill: currentColor;
+}
+.verdict {
+  min-height: 2.2em;
+  margin-top: 1.2rem;
+  font-family: var(--display);
+  font-variation-settings: 'SOFT' 100;
+  font-style: italic;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  animation: pop 0.5s var(--ease);
+}
+.attempts {
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Truths */
+.truths {
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 0 1.25rem;
+  background: var(--milk);
+  overflow: hidden;
+}
+.truths-label {
+  position: absolute;
+  top: 2.5rem;
+  left: clamp(1rem, 6vw, 6rem);
+  font-size: 0.95rem;
+  opacity: 0.6;
+}
+.truth-stack {
+  display: grid;
+  width: min(1100px, 100%);
+}
+.truth {
+  grid-area: 1 / 1;
+  text-align: center;
+  font-family: var(--display);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 8vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.truths.static {
+  height: auto;
+  padding: 6rem 1.25rem;
+}
+.truths.static .truth-stack {
+  gap: 2.5rem;
+}
+.truths.static .truth {
+  grid-area: auto;
+  font-size: clamp(2rem, 6vw, 4rem);
+}
+
+/* Closing */
+.closing {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 4rem 1.25rem 5rem;
+  background: linear-gradient(180deg, #efe3ff, #ffd9ea);
+}
+.closing-mochi {
+  width: min(320px, 70vw);
+  height: 300px;
+}
+.closing-line {
+  max-width: 34rem;
+  font-family: var(--display);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.closing-note {
+  margin-top: 1rem;
+  opacity: 0.75;
+}
+.signature {
+  margin-top: 1.6rem;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--plum);
+}
+.again {
+  z-index: 2;
+  margin-top: 3rem;
+  padding: 0.8rem 1.6rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+.again:hover {
+  background: var(--ink);
+  color: var(--milk);
+}
+
+@media (max-width: 760px) {
+  .dc {
+    grid-template-columns: 1fr;
+    padding-top: 4rem;
+  }
+  .badge-view {
+    position: relative;
+    width: 80%;
+    justify-self: center;
+    height: 64svh;
+    pointer-events: auto;
+    touch-action: none;
+  }
+  .bubble {
+    left: 40%;
+    top: -6%;
+  }
+  .poke-hint {
+    right: auto;
+    left: 0;
+    bottom: 8%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
